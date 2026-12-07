@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz cumpleaños ❤️</title>
+
+    <style>
+     .cumple-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px;
+}
+
+.cartel-cumple {
+    background: #fff8fb;
+    border: 5px solid #f4a6c1;
+    border-radius: 25px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(180, 70, 110, 0.15);
+}
+
+.cartel-cumple h1 {
+    color: #d63370;
+    font-size: clamp(28px, 4vw, 44px);
+}
+
+.cartel-cumple p {
+    color: #78445b;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.cartel-cumple span {
+    display: block;
+    margin-top: 25px;
+    color: #d63370;
+    font-weight: bold;
+}
+
+.rosita-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rosita-cumple {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+    animation: aparecerRosita 1.5s ease-out;
+}
+
+@keyframes aparecerRosita {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 700px) {
+    .cumple-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .rosita-cumple {
+        max-width: 300px;
+    }
+
+    .cartel-cumple {
+        padding: 25px;
+    }
+}
+body {
+    margin: 0;
+    background-color: #FFDFEA;
+    font-family: Arial, sans-serif;
+}
+
+.globos-cumple {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto 20px;
+}
+
+.boton-musica {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #d63370;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 4px 12px #0002;
+    z-index: 10;
+}
+
+
+.boton-abrir-carta {
+    display: block;
+    margin: 25px auto 10px;
+    padding: 15px 30px;
+    background: #d63370;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(214, 51, 112, 0.25);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.boton-abrir-carta:hover {
+    background: #bd245d;
+    transform: scale(1.05);
+}
+    </style>
+</head>
+
+<body>
+    
+
+    <main class="cumple-container">
+
+    <div class="lado-izquierdo">
+
+        <img
+            src="assets/imagenes/globos2.png"
+            alt="Globos de cumpleaños"
+            class="globos-cumple"
+        >
+
+        <section class="cartel-cumple">
+            <h1>¡¡¡Feliz cumpleañoooos !!! ❤️</h1>
+
+            <p>
+               ❤️ Hoy es un día muy especial,
+                felices 26 mi niña hermosaaa.
+            </p>
+
+            <p>
+                Espero que hoy sonrías muchísimo
+                y que nunca te falten motivos para ser feliz .❤️
+            </p>
+
+            <span>Espero la pases bien Te amooo muchooo❤️ </span>
+        </section>
+
+            <button id="botonAbrirCarta" class="boton-abrir-carta">
+        💌 Abrir Carta
+    </button>
+    </div>
+
+    <section class="rosita-container">
+        <img
+            src="assets/imagenes/rosita-fresita2.jpg"
+            alt="Rosita Fresita"
+            class="rosita-cumple"
+        >
+    </section>
+
+</main>
+
+<audio id="musicaCumple" loop>
+    <source src="assets/musica/mananitas.mp3" type="audio/mpeg">
+</audio>
+
+<button id="botonMusica" class="boton-musica">
+    🎵 Reproducir música
+</button>
+
+<script>
+const musica = document.getElementById("musicaCumple");
+const boton = document.getElementById("botonMusica");
+
+// Intentar reproducir la música al abrir la página
+window.addEventListener("load", async () => {
+    try {
+        await musica.play();
+        boton.textContent = "⏸ Pausar música";
+    } catch (error) {
+        console.log("El navegador bloqueó la reproducción automática:", error);
+        boton.textContent = "🎵 Reproducir música";
+    }
+});
+
+boton.addEventListener("click", async () => {
+    if (musica.paused) {
+        try {
+            await musica.play();
+            boton.textContent = "⏸ Pausar música";
+        } catch (error) {
+            console.log("No se pudo reproducir la música", error);
+        }
+    } else {
+        musica.pause();
+        boton.textContent = "🎵 Reproducir música";
+    }
+});
+
+// ==========================================
+// ABRIR LA CARTA REAL
+// ==========================================
+
+
+const botonAbrirCarta = document.getElementById("botonAbrirCarta");
+
+botonAbrirCarta.addEventListener("click", () => {
+
+    sessionStorage.setItem("iniciarMusica", "si");
+
+    window.location.href = "carta.html";
+
+});
+</script>
+
+</body>
+</html>

@@ -244,6 +244,11 @@ function abrirModalCarta(carta, boton) {
     contenidoModal.textContent =
         carta.contenido || "";
 
+        // Activar diseño especial para la plantilla corazones
+papelCarta.classList.toggle(
+    "modo-corazones",
+    carta.plantilla === "corazones"
+);
         // ==========================================
 // GALERÍA DE FOTOGRAFÍAS POLAROID
 // ==========================================
@@ -253,7 +258,31 @@ let galeria = papelCarta.querySelector(".galeria-polaroid");
 if (!galeria) {
     galeria = document.createElement("div");
     galeria.className = "galeria-polaroid";
-   contenidoModal.insertAdjacentElement("beforebegin", galeria);
+
+    contenidoModal.insertAdjacentElement("beforebegin", galeria);
+
+    // Ampliar fotografías al hacer clic
+    galeria.addEventListener("click", (evento) => {
+
+        const imagen = evento.target.closest(".foto-polaroid img");
+
+        if (!imagen) return;
+
+        const visor = document.createElement("div");
+        visor.className = "visor-foto-corazones";
+
+        const imagenGrande = document.createElement("img");
+        imagenGrande.src = imagen.src;
+        imagenGrande.alt = imagen.alt;
+
+        visor.appendChild(imagenGrande);
+
+        document.body.appendChild(visor);
+
+        visor.addEventListener("click", () => {
+            visor.remove();
+        });
+    });
 }
 
     // Limpiar fotografías de la carta anterior
@@ -574,10 +603,50 @@ actualizarEtiquetaLectura(yaLeida);
                 botonAbrir.className = "boton-abrir-carta";
 
                 const sobre = document.createElement("span");
-                sobre.className =
-                carta.plantilla === "libro-romantico"
-                 ? "sobre-romantico sobre-aniversario"
-                : "sobre-romantico";
+                sobre.className = "sobre-romantico";
+
+// ==========================================
+// APLICAR DISEÑO INDEPENDIENTE DEL SOBRE
+// ==========================================
+
+const disenoSobre = carta.disenoSobre || (
+    carta.plantilla === "libro-romantico"
+        ? "aniversario"
+        : carta.plantilla === "cumpleanos-rosita"
+            ? "cumpleanos"
+            : "clasico"
+);
+
+if (disenoSobre === "aniversario") {
+    sobre.classList.add("sobre-aniversario");
+}
+
+if (disenoSobre === "cumpleanos") {
+    sobre.classList.add("sobre-cumpleanos");
+}
+
+
+// ==========================================
+// DECORACIÓN DEL SOBRE DE CUMPLEAÑOS
+// ==========================================
+
+if (disenoSobre === "cumpleanos") {
+
+    const decoracion = document.createElement("span");
+    decoracion.className = "decoracion-cumpleanos";
+    decoracion.setAttribute("aria-hidden", "true");
+
+    decoracion.innerHTML = `
+        <span class="globo globo-izquierdo">🎈</span>
+        <span class="pastel-cumple">🎂</span>
+        <span class="globo globo-derecho">🎈</span>
+        <span class="fresa-cumple">🍓</span>
+        <span class="estrella-cumple">✨</span>
+    `;
+
+    sobre.appendChild(decoracion);
+}
+
                 sobre.setAttribute("aria-hidden", "true");
 
                 const solapa = document.createElement("span");
@@ -651,27 +720,35 @@ actualizarEtiquetaLectura(yaLeida);
 
                    
 /* ==========================================
-   ABRIR CARTA NORMAL O LIBRO ROMÁNTICO
+   ABRIR CARTA NORMAL, LIBRO O CUMPLEAÑOS
 ========================================== */
-
 
 if (carta.plantilla === "libro-romantico") {
 
-    // Abrir el libro romántico seleccionado
+    // Abrir el libro romántico
     const parametros = new URLSearchParams({
         carta: idCarta
     });
 
     window.location.href =
-        
-    "prueba-aniversario.html?" + parametros.toString();
-
+        "prueba-aniversario.html?" + parametros.toString();
 
 }
- else {
+else if (carta.plantilla === "cumpleanos-rosita") {
+
+    // Abrir la experiencia de cumpleaños
+    const parametros = new URLSearchParams({
+        carta: idCarta
+    });
+
+    window.location.href =
+        "cumpleanos.html?" + parametros.toString();
+
+}
+else {
 
     // Mantener la apertura original
-    // de las otras seis plantillas.
+    // de las demás plantillas.
     abrirModalCarta(carta, botonAbrir);
 
 }

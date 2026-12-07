@@ -1,0 +1,398 @@
+
+/* =====================================
+   CARTA DE CUMPLEAÑOS
+   13-03-21 ❤️
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+.pagina-cumple-carta {
+    margin: 0;
+    min-height: 100vh;
+    padding: 45px 20px;
+    font-family: 'Georgia', serif;
+    background:
+        radial-gradient(circle at 10% 15%, #ffffff 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 25%, #fff4c7 0 4px, transparent 5px),
+        linear-gradient(135deg, #ffe4ed, #ffd1df, #fff0f5);
+    background-size: 90px 90px, 120px 120px, cover;
+    color: #754454;
+}
+
+/* CONTENEDOR */
+
+.contenedor-carta {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    text-align: center;
+}
+
+/* ENCABEZADO */
+
+.encabezado-cumple {
+    position: relative;
+    padding: 20px 15px 35px;
+}
+
+.encabezado-cumple p {
+    margin: 0 0 10px;
+    color: #b66b83;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.encabezado-cumple h1 {
+    margin: 0;
+    color: #c64e78;
+    font-size: clamp(32px, 6vw, 55px);
+    text-shadow: 2px 3px 0 #ffffff;
+}
+
+.decoracion-globo,
+.decoracion-estrella,
+.decoracion-pastel {
+    position: absolute;
+    font-size: 42px;
+}
+
+.decoracion-globo {
+    left: 12%;
+    top: 0;
+    transform: rotate(-15deg);
+}
+
+.decoracion-estrella {
+    right: 15%;
+    top: 5px;
+}
+
+.decoracion-pastel {
+    right: 8%;
+    bottom: 0;
+}
+
+/* GALERÍA DE FOTOGRAFÍAS */
+
+.galeria-cumple {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 15px auto 40px;
+    flex-wrap: wrap;
+}
+
+.foto-cumple {
+    width: 220px;
+    margin: 0;
+    padding: 10px 10px 18px;
+    background: #fffdfd;
+    border-radius: 5px;
+    box-shadow: 0 8px 20px #a34f6a35;
+    transition: transform 0.3s ease;
+}
+
+.foto-cumple img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.foto-cumple figcaption {
+    padding-top: 12px;
+    color: #a85d76;
+    font-size: 15px;
+}
+
+.foto-izquierda {
+    transform: rotate(-7deg);
+}
+
+.foto-centro {
+    transform: translateY(-12px) rotate(2deg);
+    z-index: 1;
+}
+
+.foto-derecha {
+    transform: rotate(7deg);
+}
+
+.foto-cumple:hover {
+    transform: translateY(-12px) rotate(0deg) scale(1.04);
+}
+
+/* PAPEL DE LA CARTA */
+
+.papel-cumple {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 55px 65px;
+    background: #fffaf7;
+    border: 2px solid #f4c3d1;
+    border-radius: 12px;
+    box-shadow:
+        0 12px 35px #a34f6a30,
+        inset 0 0 25px #ffe8ee;
+}
+
+.papel-cumple::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    color: #e8a0b5;
+    font-size: 28px;
+}
+
+.papel-cumple::after {
+    content: "♡";
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    color: #e8a0b5;
+    font-size: 28px;
+}
+
+.adorno-papel {
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.saludo-carta {
+    color: #c46b86;
+    font-size: 20px;
+    text-align: left;
+}
+
+.papel-cumple h2 {
+    margin: 15px 0 30px;
+    color: #c64e78;
+    font-size: 30px;
+}
+
+.contenido-carta {
+    min-height: 160px;
+    color: #674b54;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.firma-carta {
+    margin-top: 35px;
+    color: #b66b83;
+    font-size: 17px;
+    text-align: right;
+}
+
+.firma-carta span {
+    display: block;
+    margin-top: 10px;
+    color: #c64e78;
+    font-size: 23px;
+    font-style: italic;
+}
+
+/* PIE DE PÁGINA */
+
+.pie-cumple {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    color: #b65d7b;
+    font-size: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .pagina-cumple-carta {
+        padding: 25px 13px;
+    }
+
+    .decoracion-globo {
+        left: 2%;
+        font-size: 30px;
+    }
+
+    .decoracion-estrella {
+        right: 3%;
+        font-size: 30px;
+    }
+
+    .decoracion-pastel {
+        right: 2%;
+        font-size: 30px;
+    }
+
+    .galeria-cumple {
+        gap: 15px;
+    }
+
+    .foto-cumple {
+        width: 42%;
+        padding: 7px 7px 13px;
+    }
+
+    .foto-cumple img {
+        height: 125px;
+    }
+
+    .foto-cumple figcaption {
+        font-size: 12px;
+    }
+
+    .foto-centro {
+        transform: translateY(0) rotate(2deg);
+    }
+
+    .papel-cumple {
+        padding: 40px 22px;
+    }
+
+    .papel-cumple h2 {
+        font-size: 25px;
+    }
+
+    .contenido-carta {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .saludo-carta {
+        font-size: 17px;
+    }
+
+    .pie-cumple {
+        font-size: 13px;
+    }
+}
+
+
+/* BOTÓN REGRESAR AL BUZÓN */
+
+.volver-buzon {
+    margin: 35px auto 20px;
+    text-align: center;
+}
+
+.boton-volver-buzon {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #e98baa, #ce5e83);
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-family: Georgia, serif;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px #b84f7135;
+    transition: all 0.3s ease;
+}
+
+.boton-volver-buzon:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #b84f7150;
+    background: linear-gradient(135deg, #f19bb7, #d64f7e);
+}
+
+
+/* =====================================
+   VISOR DE FOTOGRAFÍAS AMPLIADAS
+===================================== */
+
+.foto-cumple img {
+    cursor: zoom-in;
+}
+
+.visor-fotografias {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px 25px;
+    background: rgba(20, 8, 15, 0.94);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.visor-fotografias.visor-activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.visor-fotografias img {
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    border: 5px solid white;
+    border-radius: 8px;
+
+    box-shadow: 0 10px 40px #00000080;
+
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.visor-fotografias.visor-activo img {
+    transform: scale(1);
+}
+
+.cerrar-visor {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ffffff20;
+    color: white;
+
+    font-size: 35px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.cerrar-visor:hover {
+    background: #e75d89;
+}
+
+@media (max-width: 650px) {
+    .visor-fotografias {
+        padding: 45px 12px;
+    }
+
+    .visor-fotografias img {
+        max-width: 96%;
+        max-height: 80vh;
+    }
+
+    .cerrar-visor {
+        top: 12px;
+        right: 15px;
+    }
+}

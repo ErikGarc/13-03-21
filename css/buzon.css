@@ -1381,3 +1381,650 @@ body.pagina-buzon {
         0 1px 1px #700018,
         0 -1px 1px #ff9e9e;
 }
+/* ==========================================
+   PLANTILLA CORAZONES - FOTOS LATERALES
+========================================== */
+
+/* ==========================================
+   CORAZONES - POLAROIDS A LOS LADOS
+========================================== */
+
+.papel-carta.modo-corazones {
+    position: relative;
+    width: min(95vw, 1050px);
+    max-width: 1050px;
+    overflow-x: hidden;
+}
+
+.papel-carta.modo-corazones .galeria-polaroid {
+    position: absolute;
+    top: 165px;
+    left: 0;
+    width: 100%;
+    height: 700px;
+    margin: 0;
+    display: block;
+    float: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.papel-carta.modo-corazones .foto-polaroid {
+    position: absolute;
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
+    height: 240px !important;
+    margin: 0;
+    padding: 10px 10px 25px;
+    box-sizing: border-box;
+    background: white;
+    pointer-events: auto;
+}
+
+.papel-carta.modo-corazones .foto-polaroid:nth-child(1) {
+    top: 0;
+    left: 15px;
+    transform: rotate(-7deg);
+}
+
+.papel-carta.modo-corazones .foto-polaroid:nth-child(2) {
+    top: 180px;
+    right: 15px;
+    transform: rotate(7deg);
+}
+
+.papel-carta.modo-corazones .foto-polaroid:nth-child(3) {
+    top: 390px;
+    left: 15px;
+    transform: rotate(-5deg);
+}
+
+.papel-carta.modo-corazones .foto-polaroid img {
+    width: 168px !important;
+    height: 190px !important;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+/* Texto en el espacio central */
+
+.papel-carta.modo-corazones #contenidoModalCarta {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* En celulares, fotos debajo del encabezado */
+
+@media (max-width: 700px) {
+    .papel-carta.modo-corazones .galeria-polaroid {
+        position: relative;
+        top: auto;
+        left: auto;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin: 25px auto;
+    }
+
+    .papel-carta.modo-corazones .foto-polaroid {
+        position: relative;
+        width: 145px !important;
+        min-width: 145px !important;
+        max-width: 145px !important;
+        height: 190px !important;
+    }
+
+    .papel-carta.modo-corazones .foto-polaroid img {
+        width: 123px !important;
+        height: 140px !important;
+    }
+}
+/* VISOR DE FOTOGRAFÍAS AMPLIADAS */
+
+.visor-foto-corazones {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(20, 10, 20, 0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    cursor: zoom-out;
+}
+
+.visor-foto-corazones img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 12px solid white;
+    border-bottom: 35px solid white;
+    border-radius: 3px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+/* AJUSTE FINAL - POLAROID CORAZONES */
+
+.papel-carta.modo-corazones .foto-polaroid {
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
+    height: 240px !important;
+    box-sizing: border-box;
+}
+
+.papel-carta.modo-corazones .foto-polaroid img {
+    width: 168px !important;
+    height: 190px !important;
+    object-fit: cover;
+}
+
+/* ==========================================
+   SOBRE ESPECIAL - CUMPLEAÑOS ROSITA FRESITA
+========================================== */
+
+.sobre-cumpleanos {
+    filter: drop-shadow(0 8px 12px rgba(190, 45, 90, 0.22));
+}
+
+/* Cuerpo rosa del sobre */
+.sobre-cumpleanos .cuerpo-sobre {
+    background: linear-gradient(
+        135deg,
+        #ff9fbd,
+        #e94f7d
+    );
+    border: 2px solid #d93668;
+    box-sizing: border-box;
+}
+
+/* Interior rosa clarito */
+.sobre-cumpleanos .cuerpo-sobre::before {
+    background: linear-gradient(
+        135deg,
+        #ffe0e9,
+        #ffb8ce
+    );
+}
+
+/* Solapa roja tipo envoltura de regalo */
+.sobre-cumpleanos .solapa-sobre {
+    background: linear-gradient(
+        135deg,
+        #ff6f91,
+        #d92e62
+    );
+}
+
+/* Sello de fresa */
+.sobre-cumpleanos .corazon-sobre {
+    top: 38px;
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffb0c4,
+        #ed4776 65%,
+        #b8174b
+    );
+
+    border: 2px solid #c92557;
+    border-radius: 50%;
+
+    color: white;
+    font-size: 25px;
+
+    box-shadow: 0 3px 7px rgba(120, 0, 40, 0.3);
+}
+
+/* Decoración superior */
+.sobre-cumpleanos::after {
+    content: "🍓 ¡Feliz cumpleaños! 🎂";
+
+    position: absolute;
+    top: 112px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+
+    color: #d93668;
+    letter-spacing: 0.5px;
+}
+
+/* Papel interior */
+.sobre-cumpleanos .papel-animado {
+    background: #fff5f8;
+    border: 1px solid #f3a0ba;
+}
+
+/* Texto del botón */
+.boton-abrir-carta:has(.sobre-cumpleanos) .texto-sobre {
+    display: none;
+}
+
+/* Sombra al pasar el cursor */
+.boton-abrir-carta:hover .sobre-cumpleanos {
+    filter: drop-shadow(0 10px 16px rgba(220, 45, 100, 0.3));
+}
+
+
+/* =====================================
+   SOBRE ESPECIAL DE CUMPLEAÑOS 🍓
+===================================== */
+
+.sobre-romantico.sobre-cumpleanos {
+    filter: drop-shadow(0 7px 8px #d65b873d);
+}
+
+/* Cuerpo del sobre */
+.sobre-cumpleanos .cuerpo-sobre {
+    background: linear-gradient(
+        145deg,
+        #ffc5d8,
+        #f58eaf 55%,
+        #ec739a
+    );
+    border: 1px solid #e8799d;
+    box-shadow: inset 0 2px 8px #ffffff80;
+}
+
+/* Solapa */
+.sobre-cumpleanos .solapa-sobre {
+    background: linear-gradient(
+        135deg,
+        #ffdae6,
+        #f18bab 65%,
+        #df668b
+    );
+    filter: drop-shadow(0 2px 2px #c84d773d);
+}
+
+/* Sello central */
+.sobre-cumpleanos .corazon-sobre {
+    background: linear-gradient(
+        145deg,
+        #fff0a8,
+        #f5c75f
+    );
+    filter: drop-shadow(0 2px 4px #9d526055);
+}
+
+/* Decoración de cumpleaños */
+.sobre-cumpleanos::before {
+    content: "🎈 ✨ 🎀";
+    position: absolute;
+    top: -31px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 17px;
+    z-index: 8;
+    pointer-events: none;
+}
+
+/* Mensaje debajo del sobre */
+.sobre-cumpleanos::after {
+    content: "🍓 ¡Feliz cumpleaños! 🎂";
+    position: absolute;
+    bottom: -27px;
+    left: -15px;
+    width: calc(100% + 30px);
+    color: #c84f78;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Papel que sale del sobre */
+.sobre-cumpleanos .papel-animado {
+    background: linear-gradient(
+        135deg,
+        #fffafd,
+        #ffe5ee
+    );
+    border: 1px solid #f3bfd0;
+}
+
+/* Ocultar texto anterior del sobre */
+.sobre-cumpleanos .texto-sobre {
+    display: none;
+}
+
+
+
+/* ==========================================
+   SOBRE ESPECIAL DE CUMPLEAÑOS - 26 🍓
+   Mismo estilo del sobre de aniversario
+========================================== */
+
+/* Sombra del sobre */
+.sobre-cumpleanos {
+    position: relative;
+    overflow: visible;
+    filter: drop-shadow(0 8px 12px rgba(190, 45, 90, 0.22));
+}
+
+/* Cuerpo rosa */
+.sobre-cumpleanos .cuerpo-sobre {
+    background: linear-gradient(
+        145deg,
+        #ffd6e7,
+        #f7a8cb 55%,
+        #e98dbb
+    );
+
+    border: 1px solid #e88ab5;
+    box-sizing: border-box;
+
+    box-shadow:
+        inset 0 2px 10px #ffffffa6,
+        0 4px 12px #d76c9b30;
+}
+
+/* Interior del sobre */
+.sobre-cumpleanos .cuerpo-sobre::before {
+    background: #fff0f5;
+}
+
+/* Solapa rosa */
+.sobre-cumpleanos .solapa-sobre {
+    background: linear-gradient(
+        135deg,
+        #ffe7f0,
+        #f4a6c7 65%,
+        #dc82ad
+    );
+}
+
+/* ==========================================
+   SELLO DORADO EN FORMA DE CORAZÓN
+========================================== */
+
+.sobre-cumpleanos .corazon-sobre {
+    position: absolute;
+
+    top: 38px;
+    left: 50%;
+
+    width: 44px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        145deg,
+        #fff5c9 0%,
+        #f8d36e 40%,
+        #d99a32 100%
+    );
+
+    border: none;
+    border-radius: 0;
+
+    clip-path: polygon(
+        50% 15%,
+        62% 4%,
+        78% 2%,
+        94% 13%,
+        100% 30%,
+        96% 48%,
+        82% 66%,
+        50% 96%,
+        18% 66%,
+        4% 48%,
+        0% 30%,
+        6% 13%,
+        22% 2%,
+        38% 4%
+    );
+
+    filter: drop-shadow(0 3px 3px rgba(120, 75, 20, 0.35));
+
+    color: transparent;
+    font-size: 0;
+    z-index: 3;
+}
+
+/* Número 26 grabado en el corazón */
+.sobre-cumpleanos .corazon-sobre::after {
+    content: "26";
+
+    position: relative;
+    z-index: 2;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+
+    color: #a64b75;
+
+    text-shadow:
+        0 1px 2px #fff1c9,
+        0 -1px 1px #b77a27;
+}
+
+/* ==========================================
+   DECORACIÓN DE CUMPLEAÑOS
+========================================== */
+
+.decoracion-cumpleanos {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Globos */
+.decoracion-cumpleanos .globo {
+    position: absolute;
+    font-size: 35px;
+    animation: flotarGlobo 2.5s ease-in-out infinite;
+}
+
+.decoracion-cumpleanos .globo-izquierdo {
+    left: -38px;
+    top: -35px;
+    transform: rotate(-15deg);
+}
+
+.decoracion-cumpleanos .globo-derecho {
+    right: -38px;
+    top: -30px;
+    transform: rotate(15deg);
+    animation-delay: 0.7s;
+}
+
+/* Pastel */
+.decoracion-cumpleanos .pastel-cumple {
+    position: absolute;
+    right: -28px;
+    bottom: -22px;
+    font-size: 34px;
+    animation: aparecerPastel 2s ease-in-out infinite;
+}
+
+/* Fresa */
+.decoracion-cumpleanos .fresa-cumple {
+    position: absolute;
+    left: -25px;
+    bottom: -18px;
+    font-size: 25px;
+    transform: rotate(-20deg);
+}
+
+/* Estrellita */
+.decoracion-cumpleanos .estrella-cumple {
+    position: absolute;
+    right: 5px;
+    top: -42px;
+    font-size: 21px;
+    animation: brillarCumple 1.5s ease-in-out infinite;
+}
+
+/* Animaciones */
+@keyframes flotarGlobo {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+@keyframes aparecerPastel {
+    0%, 100% {
+        transform: rotate(-5deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(5deg) scale(1.08);
+    }
+}
+
+@keyframes brillarCumple {
+    0%, 100% {
+        opacity: 0.6;
+        scale: 1;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.25;
+    }
+}
+
+/* ==========================================
+   MENSAJE DE CUMPLEAÑOS
+========================================== */
+
+.sobre-cumpleanos::after {
+    content: "🍓 ¡Feliz cumpleaños! 🎂";
+
+    position: absolute;
+    top: 112px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+
+    color: #c44f83;
+    letter-spacing: 0.5px;
+
+    pointer-events: none;
+    z-index: 12;
+}
+
+/* Papel que sale del sobre */
+.sobre-cumpleanos .papel-animado {
+    background: linear-gradient(
+        135deg,
+        #fffaf0,
+        #ffe4ed 55%,
+        #fce0f4
+    );
+
+    border: 1px solid #edc0d4;
+    box-shadow: inset 0 0 8px #ffffff;
+}
+
+/* Ocultar texto original */
+.boton-abrir-carta:has(.sobre-cumpleanos) .texto-sobre {
+    display: none;
+}
+
+/* Sombra al pasar el cursor */
+.boton-abrir-carta:hover .sobre-cumpleanos {
+    filter: drop-shadow(0 10px 16px rgba(220, 45, 100, 0.3));
+}
+
+
+/* ==========================================
+   TOQUE FINAL - COLORES CUMPLEAÑOS 26
+========================================== */
+
+/* Sobre rosa cereza más intenso */
+.sobre-cumpleanos .cuerpo-sobre {
+    background: linear-gradient(
+        145deg,
+        #ff8fb2,
+        #f04479 55%,
+        #d9235d
+    );
+
+    border: 1px solid #c91e55;
+
+    box-shadow:
+        inset 0 2px 10px #ffffff70,
+        0 4px 12px #b91e4d45;
+}
+
+/* Solapa más llamativa */
+.sobre-cumpleanos .solapa-sobre {
+    background: linear-gradient(
+        135deg,
+        #ffb2ca,
+        #f34c80 65%,
+        #963251
+    );
+}
+
+/* Interior del sobre */
+.sobre-cumpleanos .cuerpo-sobre::before {
+    background: linear-gradient(
+        135deg,
+        #ffe5ed,
+        #ffb4cb
+    );
+}
+
+/* Corazón rojo tipo lacre */
+.sobre-cumpleanos .corazon-sobre {
+    background: linear-gradient(
+        145deg,
+        #ff7185 0%,
+        #ad2c46 45%,
+        #b41e3e 100%
+    );
+
+    filter: drop-shadow(
+        0 3px 4px rgba(100, 0, 20, 0.45)
+    );
+}
+
+/* Número 26 dorado */
+.sobre-cumpleanos .corazon-sobre::after {
+    color: #ffe2a0;
+
+    text-shadow:
+        0 1px 2px #80061e,
+        0 -1px 1px #ff9eaa;
+}

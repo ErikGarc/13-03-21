@@ -180,6 +180,15 @@ const fecha = document.getElementById("fechaCarta");
 const musica = document.getElementById("musicaCarta");
 const tituloCancion = document.getElementById("tituloCancion");
 const artistaCancion = document.getElementById("artistaCancion");
+// ==========================================
+// DISEÑO DEL SOBRE Y ANIMACIÓN PREVIA
+// ==========================================
+
+const selectorDisenoSobre =
+    document.getElementById("disenoSobre");
+
+const selectorAnimacionPrevia =
+    document.getElementById("animacionPrevia");
 
 /* ==========================================
    CONTENIDO DEL LIBRO ROMÁNTICO
@@ -304,6 +313,11 @@ async function guardarCarta(publicar) {
     const artistaCancionTexto = artistaCancion.value.trim();
     const plantillaTexto =
     document.getElementById("plantillaCarta").value;
+    const disenoSobreTexto =
+    selectorDisenoSobre.value;
+
+const animacionPreviaTexto =
+    selectorAnimacionPrevia.value;
 
 
 /* ==========================================
@@ -469,8 +483,12 @@ try {
     artistaCancion: artistaCancionTexto,
 
     // Diseño seleccionado para esta carta
-    plantilla: plantillaTexto,
-    fotos: fotosFinales,
+    // Diseños independientes de cada carta
+plantilla: plantillaTexto,
+disenoSobre: disenoSobreTexto,
+animacionPrevia: animacionPreviaTexto,
+
+fotos: fotosFinales,
 
     publicada: publicar,
     fechaPublicacion:
@@ -602,7 +620,13 @@ function editarCarta(carta) {
 
     // Seleccionar el diseño guardado
     selectorPlantilla.value = plantillaGuardada;
+// Recuperar diseño del sobre
+selectorDisenoSobre.value =
+    carta.disenoSobre || "clasico";
 
+// Recuperar animación previa
+selectorAnimacionPrevia.value =
+    carta.animacionPrevia || "ninguna";
     // Actualizar el diseño de la vista previa
     actualizarPlantillaVistaPrevia();
     actualizarCamposLibro();
@@ -936,16 +960,13 @@ function actualizarPlantillaVistaPrevia() {
 const galeriaPolaroid =
     document.getElementById("galeriaPolaroid");
 
-if (plantillaSeleccionada === "recuerdos") {
-
-    // Mostrar nuestras tres fotografías
+if (
+    plantillaSeleccionada === "recuerdos" ||
+    plantillaSeleccionada === "corazones"
+) {
     galeriaPolaroid.hidden = false;
-
 } else {
-
-    // Ocultarlas en las demás plantillas
     galeriaPolaroid.hidden = true;
-
 }
 
 }
@@ -1102,9 +1123,7 @@ camposFotos.forEach((campo, indice) => {
 
         // Mostrar automáticamente la plantilla de recuerdos
         
-        if (selectorPlantilla.value !== "libro-romantico") {
-            selectorPlantilla.value = "recuerdos";
-        }
+        
 
         actualizarPlantillaVistaPrevia();
 

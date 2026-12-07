@@ -883,3 +883,115 @@ body.pagina-admin {
 }
 
 
+
+/* ==========================================
+   CORAZONES - POLAROID A LOS LADOS
+========================================== */
+
+#papelVistaPrevia.plantilla-corazones {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 150px;
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    column-gap: 15px;
+    width: 100%;
+    padding: 30px 20px;
+    overflow: visible;
+}
+
+/* Decoración y texto centrados */
+
+.plantilla-corazones .decoracion-papel,
+.plantilla-corazones #tituloVistaPrevia,
+.plantilla-corazones #contenidoVistaPrevia,
+.plantilla-corazones .firma-vista-previa {
+    grid-column: 2;
+    text-align: center;
+}
+
+/* Galería distribuida en los laterales */
+
+.plantilla-corazones #galeriaPolaroid {
+    grid-column: 1 / 4;
+    grid-row: 1 / 5;
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 150px;
+    grid-template-rows: 130px 130px 130px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    pointer-events: none;
+}
+
+/* Las fotografías */
+
+.plantilla-corazones .foto-polaroid {
+    position: relative;
+    width: 145px;
+    padding: 8px 8px 18px;
+    pointer-events: auto;
+}
+
+.plantilla-corazones .foto-polaroid:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    transform: rotate(-7deg);
+}
+
+.plantilla-corazones .foto-polaroid:nth-child(2) {
+    grid-column: 3;
+    grid-row: 2;
+    transform: rotate(7deg);
+}
+
+.plantilla-corazones .foto-polaroid:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+    transform: rotate(-5deg);
+}
+
+.plantilla-corazones .imagen-polaroid {
+    height: 115px;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 700px) {
+    #papelVistaPrevia.plantilla-corazones {
+        display: flex;
+        flex-direction: column;
+        padding: 25px 15px;
+    }
+
+    .plantilla-corazones #galeriaPolaroid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        height: auto;
+        margin: 20px auto;
+    }
+
+    .plantilla-corazones .foto-polaroid {
+        position: relative;
+        width: 125px;
+    }
+
+    .plantilla-corazones .imagen-polaroid {
+        height: 105px;
+    }
+}
+/* Ocultar textos debajo de las Polaroid en Corazones */
+.plantilla-corazones .texto-polaroid {
+    display: none;
+}
+
+/* OCULTAR ENCABEZADO Y SUBTÍTULO EN CORAZONES */
+.papel-carta.modo-corazones .encabezado-papel,
+.papel-carta.modo-corazones .subtitulo-papel {
+    display: none;
+}
