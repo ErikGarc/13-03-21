@@ -722,21 +722,9 @@ if (disenoSobre === "cumpleanos") {
 /* ==========================================
    ABRIR CARTA NORMAL, LIBRO O CUMPLEAÑOS
 ========================================== */
+console.log("ANIMACIÓN GUARDADA:", carta.animacionPrevia);
+if (carta.animacionPrevia === "cumpleanos") {
 
-if (carta.plantilla === "libro-romantico") {
-
-    // Abrir el libro romántico
-    const parametros = new URLSearchParams({
-        carta: idCarta
-    });
-
-    window.location.href =
-        "prueba-aniversario.html?" + parametros.toString();
-
-}
-else if (carta.plantilla === "cumpleanos-rosita") {
-
-    // Abrir la experiencia de cumpleaños
     const parametros = new URLSearchParams({
         carta: idCarta
     });
@@ -744,11 +732,17 @@ else if (carta.plantilla === "cumpleanos-rosita") {
     window.location.href =
         "cumpleanos.html?" + parametros.toString();
 
-}
-else {
+} else if (carta.plantilla === "libro-romantico") {
 
-    // Mantener la apertura original
-    // de las demás plantillas.
+    const parametros = new URLSearchParams({
+        carta: idCarta
+    });
+
+    window.location.href =
+        "prueba-aniversario.html?" + parametros.toString();
+
+} else {
+
     abrirModalCarta(carta, botonAbrir);
 
 }
